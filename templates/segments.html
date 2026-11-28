@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Segments</h1>
+    <p>Two views of the same customers: groups found by the algorithm (K-means), and plain rules marketing can apply with a filter.</p>
+  </div>
+  <a class="btn ghost" href="/customers">Browse customers</a>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <header><h2>Rules that find buyers</h2><span>Decision tree, depth 3</span></header>
+    <div class="table-wrap"><table id="t-tree"></table></div>
+  </section>
+</div>
+
+<section class="panel" style="margin-bottom:1rem">
+  <header><h2>Customer groups found by K-means</h2><span>Built from customer traits only; the buy rate is measured afterwards</span></header>
+  <div class="table-wrap"><table id="t-km"></table></div>
+  <p class="note" style="margin-top:1rem">These groups are driven mostly by gender and visit frequency and are not sharply separated (silhouette 0.17-0.25).
+    They describe who the customers are. The rules above are better for deciding who to contact because age, which matters most, is built into them.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/segments.js') }}"></script>{% endblock %}

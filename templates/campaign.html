@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Campaign ROI</h1>
+    <p>Decide how many customers to contact. A contact pays off when the chance of a sale is above cost divided by profit.</p>
+  </div>
+</div>
+
+<div class="grid g-form">
+  <form class="panel" id="f" style="position:sticky;top:1rem">
+    <div class="row field">
+      <div><label for="cost">Cost per contact ($)</label><input id="cost" type="number" step="any" min="0.01" value="{{ defaults.cost }}"></div>
+      <div><label for="profit">Profit per sale ($)</label><input id="profit" type="number" step="any" min="0.01" value="{{ defaults.profit }}"></div>
+    </div>
+    <div class="field">
+      <label for="cap">Upper limit on contacts</label>
+      <input id="cap" type="number" step="any" min="1" value="{{ defaults.cap }}">
+    </div>
+    <div class="field">
+      <label for="db">Customers in the database</label>
+      <input id="db" type="number" step="any" min="1000" value="1000000">
+    </div>
+    <div class="field" style="margin-bottom:.4rem">
+      <label for="rate">Expected response rate of the database <output id="o-rate" class="num">5%</output></label>
+      <input id="rate" type="range" min="0.5" max="25" step="any" value="5">
+      <p class="hint" style="margin-top:.3rem">Pilot customers walked up to a kiosk and bought at 21%. A mailed offer will do much worse.</p>
+    </div>
+    <div id="err"></div>
+  </form>
+
+  <div>
+    <dl class="strip" id="kpis" aria-live="polite"></dl>
+    <div id="verdict" class="note" style="margin-bottom:1rem"></div>
+
+    <section class="panel" style="margin-bottom:1rem">
+      <header><h2>Profit by number of contacts</h2><span>Best-scored customers first</span></header>
+      <div class="chart tall"><canvas id="c-curve" role="img" aria-label="Profit curve"></canvas></div>
+    </section>
+
+    <div class="grid g2">
+      <section class="panel">
+        <header><h2>If the response rate is different</h2><span>Same database and limit</span></header>
+        <div class="table-wrap"><table id="t-sens"></table></div>
+      </section>
+      <section class="panel">
+        <header><h2>Break-even response rate</h2><span>cost / profit</span></header>
+        <div class="table-wrap"><table id="t-grid" class="heat"></table></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <header><h2>What happened in the pilot</h2><span>Real outcomes, no assumptions</span></header>
+      <div class="table-wrap"><table id="t-pilot"></table></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/campaign.js') }}"></script>{% endblock %}

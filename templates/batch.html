@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Batch scoring</h1>
+    <p>Upload a customer list, get a propensity score, tier and contact decision for every row, then download the result.</p>
+  </div>
+  <a class="btn ghost" href="/template.csv">Download template</a>
+</div>
+
+<div class="grid g-form">
+  <form class="panel" id="f">
+    <div class="field">
+      <label for="file">Customer file</label>
+      <label class="drop" id="drop" for="file" style="font-weight:400">
+        <input type="file" id="file" name="file" accept=".csv,.xlsx,.xlsm,.txt">
+        <b id="fname">Drop a .csv or .xlsx here, or click to browse</b>
+        <p class="hint" style="margin-top:.3rem">Up to 250,000 rows</p>
+      </label>
+    </div>
+    <div class="row field">
+      <div><label for="cost">Cost per contact ($)</label><input id="cost" name="cost" type="number" step="any" min="0.01" value="{{ defaults.cost }}"></div>
+      <div><label for="profit">Profit per sale ($)</label><input id="profit" name="profit" type="number" step="any" min="0.01" value="{{ defaults.profit }}"></div>
+    </div>
+    <div class="field">
+      <label for="cap">Maximum contacts</label>
+      <input id="cap" name="cap" type="number" min="1" step="any" value="{{ defaults.cap }}">
+    </div>
+    <div class="field">
+      <label for="rate">Expected response rate of this list (%) <span class="hint">optional</span></label>
+      <input id="rate" name="rate" type="number" min="0.1" max="90" step="any" placeholder="e.g. 5">
+      <p class="hint" style="margin-top:.3rem">Pilot customers bought at 21%. A mailed list will respond far less, so enter your best estimate
+        to get a realistic break-even decision.</p>
+    </div>
+    <button class="btn" id="go" type="submit" style="width:100%">Score file</button>
+  </form>
+
+  <div id="out">
+    <section class="panel">
+      <div class="empty">
+        <h2>Accepted columns</h2>
+        <p style="margin:.6rem auto 0;max-width:52ch">
+          <b>CustomerGender, CustAge, CustAfflGrade, Last3MVisit, LoyalClass</b>, plus <b>Last6MVisit</b> if you have it.
+          Extra columns (such as an id) are kept. Blank cells are handled the same way as in the notebooks, and you will see
+          every assumption made after scoring.</p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/batch.js') }}"></script>{% endblock %}

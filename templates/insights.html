@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Insights and next steps</h1>
+    <p>What the pilot taught us, what to do about it, and what to fix in the data before the national launch.</p>
+  </div>
+</div>
+
+<div class="grid g-wide">
+  <section class="panel">
+    <header><h2>What we learned</h2></header>
+    <ul class="list-plain">
+      {% for title, text, src in insights %}
+      <li><h3>{{ title }}</h3><small>{{ src }}</small><p>{{ text }}</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+  <div>
+    <section class="panel" style="margin-bottom:1rem">
+      <header><h2>Recommendations</h2></header>
+      <ol style="margin:0;padding-left:1.2rem;display:grid;gap:.7rem">{% for r in recs %}<li>{{ r }}</li>{% endfor %}</ol>
+    </section>
+    <section class="panel">
+      <header><h2>Data issues to fix</h2></header>
+      <ul class="list-plain">
+        {% for title, text in issues %}<li><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

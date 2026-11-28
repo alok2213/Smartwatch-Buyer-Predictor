@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Score a customer</h1>
+    <p>Enter what you know about a customer. The score updates as you type and shows what is driving it.</p>
+  </div>
+</div>
+
+<div class="grid g-form">
+  <form class="panel" id="f" autocomplete="off" style="position:sticky;top:1rem">
+    <div class="field">
+      <label>Try an example</label>
+      <div class="chips">
+        <button type="button" class="chip" data-preset='{"gender":"Male","age":24,"affluence":12,"visits3m":9,"loyalty":"Silver"}'>Young affluent man</button>
+        <button type="button" class="chip" data-preset='{"gender":"Male","age":45,"affluence":7,"visits3m":6,"loyalty":"Gold"}'>Mid-career man</button>
+        <button type="button" class="chip" data-preset='{"gender":"Female","age":42,"affluence":8,"visits3m":5,"loyalty":"Gold"}'>Woman, early 40s</button>
+        <button type="button" class="chip" data-preset='{"gender":"Not recorded","age":"","affluence":8,"visits3m":6,"loyalty":"Silver"}'>Gender and age blank</button>
+      </div>
+    </div>
+    <div class="field">
+      <label id="gl">Gender</label>
+      <div class="seg" role="radiogroup" aria-labelledby="gl">
+        {% for g in ['Male','Female','Unknown','Not recorded'] %}
+        <input type="radio" name="gender" id="g{{ loop.index }}" value="{{ g }}" {% if loop.first %}checked{% endif %}><label for="g{{ loop.index }}">{{ g }}</label>
+        {% endfor %}
+      </div>
+      <p class="hint" style="margin-top:.3rem">"Unknown" was entered as unknown. "Not recorded" means the field was blank.</p>
+    </div>
+    <div class="field">
+      <label for="age">Age <span class="hint">leave blank if not recorded</span></label>
+      <input id="age" name="age" type="number" min="1" max="100" step="1" value="26" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="affluence">Affluence grade <output id="o-aff" class="num">10</output><span class="hint"> of 30</span></label>
+      <input id="affluence" name="affluence" type="range" min="0" max="30" value="10">
+    </div>
+    <div class="field">
+      <label for="visits3m">Store visits, last 3 months <output id="o-vis" class="num">7</output></label>
+      <input id="visits3m" name="visits3m" type="range" min="0" max="20" value="7">
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label for="loyalty">Loyalty tier</label>
+      <select id="loyalty" name="loyalty">
+        <option>Tin</option><option selected>Silver</option><option>Gold</option><option>Platinum</option>
+      </select>
+    </div>
+  </form>
+
+  <div id="result" aria-live="polite">
+    <section class="panel dial-wrap">
+      <svg class="dial" viewBox="0 0 240 168" role="img" aria-label="Purchase probability dial" id="dial"></svg>
+      <div class="verdict">
+        <div><b id="v-tier">-</b><span id="v-tier-s">score tier</span></div>
+        <div><b id="v-rank">-</b><span>rank among pilot customers</span></div>
+        <div><b id="v-ev">-</b><span id="v-ev-s">expected profit per contact</span></div>
+      </div>
+    </section>
+
+    <div class="grid g2" style="margin-top:1rem">
+      <section class="panel">
+        <header><h2>Matching rule</h2></header>
+        <div id="rule"></div>
+      </section>
+      <section class="panel">
+        <header><h2>What would change the score</h2></header>
+        <div id="whatif"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <header><h2>Why this score</h2><span id="base-note"></span></header>
+      <div class="contrib" id="contrib"></div>
+      <p class="note" style="margin-top:1rem">Bars show how much each input pushes the odds of buying up (right) or down (left), relative to an average
+        customer. "x1.8" means the odds are 1.8 times higher because of that input.</p>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>const CUTS = {{ cuts|tojson }}, TIERS = {{ tiers|tojson }}, DEFAULTS = {{ defaults|tojson }};</script>
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

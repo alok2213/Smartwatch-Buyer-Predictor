@@ -1,0 +1,31 @@
+{
+  "champion": "LightGBM",
+  "features": [
+    "CustAge",
+    "CustAfflGrade",
+    "is_young",
+    "Last3MVisit",
+    "gender_missing",
+    "loyalty_ord",
+    "age_missing",
+    "CustomerGender"
+  ],
+  "holdout_metrics": {
+    "ROC-AUC": 0.8598920738878768,
+    "PR-AUC": 0.6934156177093646,
+    "KS": 0.5987224131171737,
+    "Lift@10%": 3.7406321198313055,
+    "Gain@20%": 0.6413301662707839,
+    "LogLoss": 0.34792278134711796,
+    "Brier": 0.10441564928672889
+  },
+  "params": {
+    "model__subsample": "1.0",
+    "model__reg_lambda": "0",
+    "model__num_leaves": "16",
+    "model__n_estimators": "300",
+    "model__min_child_samples": "100",
+    "model__learning_rate": "0.02",
+    "model__colsample_bytree": "0.6"
+  }
+}

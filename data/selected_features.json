@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    "CustAge",
+    "CustAfflGrade",
+    "is_young",
+    "Last3MVisit",
+    "gender_missing",
+    "loyalty_ord",
+    "age_missing"
+  ],
+  "categorical": [
+    "CustomerGender"
+  ],
+  "audit_only": [
+    "DemHouseholdIncome"
+  ],
+  "target": "WatchbuyInd",
+  "group": "id"
+}

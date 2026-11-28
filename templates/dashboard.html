@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Who buys a smartwatch?</h1>
+    <p>Pilot results from kiosk visitors, and how well the model finds the buyers.</p>
+  </div>
+  <a class="btn brass" href="/predict">Score a customer</a>
+</div>
+
+<dl class="strip" id="kpis" aria-live="polite"></dl>
+
+<div class="grid g-wide">
+  <section class="panel">
+    <header><h2>Buy rate by age</h2><span>Share of customers who bought, per age band</span></header>
+    <div class="chart"><canvas id="c-age" role="img" aria-label="Buy rate by age band"></canvas></div>
+  </section>
+  <section class="panel">
+    <header><h2>Buy rate by gender</h2></header>
+    <div class="chart"><canvas id="c-gender" role="img" aria-label="Buy rate by gender"></canvas></div>
+  </section>
+</div>
+
+<div class="grid g3">
+  <section class="panel">
+    <header><h2>Affluence grade</h2></header>
+    <div class="chart short"><canvas id="c-affl" role="img" aria-label="Buy rate by affluence"></canvas></div>
+  </section>
+  <section class="panel">
+    <header><h2>Visits in last 3 months</h2></header>
+    <div class="chart short"><canvas id="c-visits" role="img" aria-label="Buy rate by recent visits"></canvas></div>
+  </section>
+  <section class="panel">
+    <header><h2>Loyalty tier</h2></header>
+    <div class="chart short"><canvas id="c-loyal" role="img" aria-label="Buy rate by loyalty class"></canvas></div>
+  </section>
+</div>
+
+<div class="grid g-wide">
+  <section class="panel">
+    <header><h2>Reach more buyers with fewer contacts</h2><span>Cumulative gains, out-of-fold scores</span></header>
+    <div class="chart"><canvas id="c-gain" role="img" aria-label="Gain curve"></canvas></div>
+  </section>
+  <section class="panel">
+    <header><h2>Score tiers</h2><span>Observed buy rate per tier</span></header>
+    <div class="table-wrap"><table id="t-tiers"></table></div>
+    <p class="note" style="margin-top:1rem">Tiers are cut from the pilot's score distribution. Use them to rank customers; use the
+      <a href="/campaign">ROI simulator</a> to decide how many to contact.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

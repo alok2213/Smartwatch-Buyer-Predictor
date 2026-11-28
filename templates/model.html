@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Model report</h1>
+    <p>How the champion model was chosen, how well it ranks customers, and whether its probabilities can be trusted for ROI maths.</p>
+  </div>
+</div>
+
+<dl class="strip" id="kpis"></dl>
+
+<div class="grid g2">
+  <section class="panel">
+    <header><h2>Predicted vs actual buy rate</h2><span>Out-of-fold, by score decile</span></header>
+    <div class="chart"><canvas id="c-cal" role="img" aria-label="Calibration by decile"></canvas></div>
+    <p class="hint" style="margin-top:.5rem">Decile 1 holds the highest-scored customers. Bars close to the line mean the scores behave like real probabilities.</p>
+  </section>
+  <section class="panel">
+    <header><h2>ROC curve</h2><span id="roc-note"></span></header>
+    <div class="chart"><canvas id="c-roc" role="img" aria-label="ROC curve"></canvas></div>
+  </section>
+</div>
+
+<div class="grid g2">
+  <section class="panel">
+    <header><h2>What drives the score</h2><span>AUC lost when the input is shuffled</span></header>
+    <div class="chart short"><canvas id="c-imp" role="img" aria-label="Permutation importance"></canvas></div>
+    <p class="hint" style="margin-top:.5rem">Hold-out figures from notebook 7. Loyalty tier and the missing-value flags add almost nothing once age, gender and spend are known.</p>
+  </section>
+  <section class="panel">
+    <header><h2>Algorithms compared</h2><span>5-fold grouped CV, ROC-AUC (axis starts at 0.82)</span></header>
+    <div class="chart short"><canvas id="c-cv" role="img" aria-label="Model comparison"></canvas></div>
+    <p class="hint" style="margin-top:.5rem">The tree ensembles are effectively tied. LightGBM won on log-loss (best probabilities), speed and file size. Logistic regression cannot capture the age-by-gender interaction.</p>
+  </section>
+</div>
+
+<div class="grid g2">
+  <section class="panel">
+    <header><h2>Decile detail</h2></header>
+    <div class="table-wrap"><table id="t-dec"></table></div>
+  </section>
+  <section class="panel">
+    <header><h2>Hold-out metrics and settings</h2></header>
+    <div class="table-wrap"><table id="t-met"></table></div>
+    <h3 style="margin:1.1rem 0 .5rem">Model inputs</h3>
+    <div class="chips" id="feat"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/model.js') }}"></script>{% endblock %}
