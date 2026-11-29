@@ -2,6 +2,8 @@
 
 # ⌚ Smartwatch Propensity Intelligence
 
+**Live Demo:** [https://smartwatch-buyer-predictor.onrender.com](https://smartwatch-buyer-predictor.onrender.com)
+
 **An end-to-end machine learning project that predicts which customers are most likely to buy a smartwatch, and turns those scores into campaign decisions.**
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
