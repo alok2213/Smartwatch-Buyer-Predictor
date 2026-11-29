@@ -163,8 +163,8 @@ Smartwatch-Propensity-Intelligence/
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd Smartwatch-Propensity-Intelligence
+git clone https://github.com/alok2213/Smartwatch-Buyer-Predictor.git
+cd Smartwatch-Buyer-Predictor
 
 # 2. Create and activate a virtual environment
 python -m venv .venv
