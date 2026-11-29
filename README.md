@@ -106,19 +106,19 @@ Champion model: **LightGBM**, evaluated on a locked 20% hold-out set using group
 
 <table>
   <tr>
-    <td align="center"><b>Overview dashboard</b><br><img src="docs/screenshots/dashboard.png" alt="Overview dashboard"></td>
-    <td align="center"><b>Score a customer</b><br><img src="docs/screenshots/predict.png" alt="Score a customer"></td>
+    <td align="center"><b>Overview dashboard</b><br><img src="docs/screenshots/Dashboard.png" alt="Overview dashboard"></td>
+    <td align="center"><b>Score a customer</b><br><img src="docs/screenshots/Predict.png" alt="Score a customer"></td>
   </tr>
   <tr>
-    <td align="center"><b>Batch scoring</b><br><img src="docs/screenshots/batch.png" alt="Batch scoring"></td>
-    <td align="center"><b>Campaign ROI simulator</b><br><img src="docs/screenshots/campaign.png" alt="Campaign ROI"></td>
+    <td align="center"><b>Batch scoring</b><br><img src="docs/screenshots/Batch.png" alt="Batch scoring"></td>
+    <td align="center"><b>Campaign ROI simulator</b><br><img src="docs/screenshots/Campaign.png" alt="Campaign ROI"></td>
   </tr>
   <tr>
-    <td align="center"><b>Customer segments</b><br><img src="docs/screenshots/segments.png" alt="Segments"></td>
-    <td align="center"><b>Customer explorer</b><br><img src="docs/screenshots/customers.png" alt="Customer explorer"></td>
+    <td align="center"><b>Customer segments</b><br><img src="docs/screenshots/Segments.png" alt="Segments"></td>
+    <td align="center"><b>Customer explorer</b><br><img src="docs/screenshots/Customers.png" alt="Customer explorer"></td>
   </tr>
   <tr>
-    <td align="center"><b>Model report</b><br><img src="docs/screenshots/model.png" alt="Model report"></td>
+    <td align="center"><b>Model report</b><br><img src="docs/screenshots/Model.png" alt="Model report"></td>
     <td align="center"><b>Insights</b><br><img src="docs/screenshots/insights.png" alt="Insights"></td>
   </tr>
 </table>
